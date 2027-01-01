@@ -63,6 +63,12 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
+    fun checkForUpdatesManually() {
+        viewModelScope.launch {
+            appUpdater.checkForUpdates(silent = false)
+        }
+    }
+
     fun startUpdateDownload(info: AppUpdateInfo) {
         viewModelScope.launch {
             appUpdater.downloadAndInstall(info)
